@@ -8,12 +8,13 @@ traffic as a live table plus a plan position display.
 
 ## Running it
 
-There is no wrapper checked in. Generate one once with your local Gradle:
+The Gradle wrapper is checked in, so you need only a JDK:
 
 ```bash
-gradle wrapper --gradle-version 8.10
 ./gradlew run
 ```
+
+On Windows, use `gradlew.bat run`.
 
 ### Without a dongle
 
