@@ -251,3 +251,70 @@
     -fx-shape: null;
     -fx-padding: 0;
 }
+
+/* ------------------------------------------------------------------- menus */
+/* Seen on Windows and Linux; macOS moves the menus into the system menu bar. */
+
+.menu-bar {
+    -fx-background-color: -fx-panel;
+    -fx-border-color: transparent transparent -fx-rule transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 6 0 6;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: -fx-header-text;
+}
+
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: -fx-rule;
+}
+
+.menu-bar .context-menu {
+    -fx-background-color: -fx-panel;
+    -fx-border-color: -fx-rule;
+}
+
+.menu-bar .menu-item .label {
+    -fx-text-fill: -fx-text;
+}
+
+.menu-bar .menu-item:focused {
+    -fx-background-color: -fx-rule;
+}
+
+/* ------------------------------------------------------------ about dialog */
+
+.about-pane {
+    -fx-background-color: -fx-panel;
+    -fx-padding: 26 44 22 44;
+}
+
+.about-name {
+    -fx-text-fill: -fx-text;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.about-version {
+    -fx-text-fill: -fx-amber;
+}
+
+.about-text {
+    -fx-text-fill: -fx-dim;
+}
+
+.about-link {
+    -fx-text-fill: -fx-amber;
+    -fx-border-color: transparent;
+    -fx-padding: 2 0 0 0;
+}
+
+.about-link:visited {
+    -fx-text-fill: -fx-amber;
+}
+
+.about-link:focused {
+    -fx-border-color: transparent;
+}
