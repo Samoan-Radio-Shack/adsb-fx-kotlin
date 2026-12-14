@@ -48,7 +48,11 @@ internal object AboutDialog {
             Label("Version ${AppInfo.VERSION}").apply { styleClass.add("about-version") },
             Label(AppInfo.DESCRIPTION).apply { styleClass.add("about-text") },
             Label(AppInfo.LICENSE).apply { styleClass.add("about-text") },
-            Label(AppInfo.COPYRIGHT).apply { styleClass.add("about-text") },
+            Hyperlink(AppInfo.COPYRIGHT).apply {
+                styleClass.add("about-link")
+                tooltip = Tooltip(AppInfo.AUTHOR_URL)
+                setOnAction { hostServices.showDocument(AppInfo.AUTHOR_URL) }
+            },
             link,
             close,
         ).apply {
