@@ -8,6 +8,7 @@ internal object AppInfo {
     const val DESCRIPTION = "1090 MHz ADS-B receiver"
     const val LICENSE = "MIT License"
     const val COPYRIGHT = "\u00A9 2026 Tauasa Timoteo"
+    const val AUTHOR_URL = "https://tauasa.org/"
     const val REPO_URL = "https://github.com/Samoan-Radio-Shack/adsb-fx-kotlin"
 
     val VERSION: String = Properties().run {
