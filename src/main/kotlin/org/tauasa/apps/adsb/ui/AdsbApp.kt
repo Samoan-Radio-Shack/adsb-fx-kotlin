@@ -12,6 +12,9 @@ import javafx.scene.Scene
 import javafx.scene.control.Button
 import javafx.scene.control.ChoiceBox
 import javafx.scene.control.Label
+import javafx.scene.control.Menu
+import javafx.scene.control.MenuBar
+import javafx.scene.control.MenuItem
 import javafx.scene.control.SplitPane
 import javafx.scene.control.TableView
 import javafx.scene.control.TextField
@@ -76,7 +79,7 @@ class AdsbApp : Application() {
 
         val root = BorderPane().apply {
             styleClass.add("root-pane")
-            top = VBox(header(), controlBar())
+            top = VBox(menuBar(stage), header(), controlBar())
             center = centreSplit()
             bottom = statusBar()
         }
@@ -84,7 +87,8 @@ class AdsbApp : Application() {
         val scene = Scene(root, 1360.0, 840.0)
         scene.stylesheets.add(javaClass.getResource("/org/tauasa/apps/adsb/adsb.css")!!.toExternalForm())
 
-        stage.title = "adsb-fx"
+        stage.title = AppInfo.NAME
+        AppIcon.apply(stage)
         stage.scene = scene
         stage.show()
 
@@ -92,6 +96,13 @@ class AdsbApp : Application() {
     }
 
     // ---------------------------------------------------------------- layout
+
+    /** File > Exit and Help > About, inside the window on every platform, macOS included. */
+    private fun menuBar(stage: Stage): MenuBar {
+        val exit = MenuItem("Exit").apply { setOnAction { Platform.exit() } }
+        val about = MenuItem("About").apply { setOnAction { AboutDialog.show(stage, hostServices) } }
+        return MenuBar(Menu("File", null, exit), Menu("Help", null, about))
+    }
 
     private fun header(): Region {
         val title = Label("ADS-B RECEIVER").apply { styleClass.add("app-title") }

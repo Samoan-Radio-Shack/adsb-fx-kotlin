@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "org.tauasa.apps"
-version = "0.1.0"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
@@ -26,6 +26,13 @@ dependencies {
 
 application {
     mainClass.set("org.tauasa.apps.adsb.MainKt")
+}
+
+// Write the version into app.properties, where the About dialog reads it.
+tasks.processResources {
+    val appVersion = project.version.toString()
+    inputs.property("version", appVersion)
+    filesMatching("**/app.properties") { expand("version" to appVersion) }
 }
 
 tasks.test {
