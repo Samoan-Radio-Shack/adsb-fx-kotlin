@@ -161,7 +161,7 @@ class AdsbApp : Application() {
 
     private fun buildControls() {
         sourceChoice.items.addAll(SourceKind.entries)
-        sourceChoice.value = SourceKind.TCP
+        sourceChoice.value = SourceKind.SIMULATED
 
         rangeChoice.items.addAll(20, 60, 120, 250)
         rangeChoice.value = 120

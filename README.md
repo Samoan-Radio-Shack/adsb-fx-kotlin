@@ -18,8 +18,9 @@ On Windows, use `gradlew.bat run`.
 
 ### Without a dongle
 
-Pick **Simulated traffic** in the source box, enter a receiver latitude and
-longitude, and press **Start receiving**. The simulator encodes real, CRC-valid
+**Simulated traffic** is the default source, so just press **Start receiving**.
+Enter a receiver latitude and longitude first to centre the traffic there; leave
+them empty and it centres on 38.70, -121.20. The simulator encodes real, CRC-valid
 DF17 frames for invented aircraft and feeds them through the same decode path as
 live traffic, so it exercises everything except the radio.
 
