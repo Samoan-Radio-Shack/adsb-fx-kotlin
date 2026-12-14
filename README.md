@@ -8,13 +8,18 @@ traffic as a live table plus a plan position display.
 
 ## Running it
 
-The Gradle wrapper is checked in, so you need only a JDK:
+The simplest way:
 
 ```bash
-./gradlew run
+./run.sh              # macOS / Linux: build if needed, then start
+./run.sh --rebuild    # clean rebuild first
+run.bat               # Windows (run.bat --rebuild works too)
 ```
 
-On Windows, use `gradlew.bat run`.
+Both are thin wrappers round the Gradle wrapper, which is checked in, so you need
+only a JDK: Gradle downloads itself and, if needed, the JDK 21 the build asks
+for. The first run takes a few minutes. To drive Gradle directly, run
+`./gradlew run`, or `gradlew.bat run` on Windows.
 
 ### Without a dongle
 
@@ -103,3 +108,7 @@ recent track history.
 `AdsbDecoderTest` runs published reference frames through the decoder and checks
 callsign, altitude, both CPR paths and velocity against known values.
 `SimulatedSourceTest` round-trips the simulator's encoder through the decoder.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
